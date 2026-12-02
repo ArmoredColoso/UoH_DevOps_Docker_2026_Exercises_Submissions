@@ -1,0 +1,22 @@
+Link to the running app: https://java-cloud-app-latest.onrender.com
+
+
+Brief Discussion:
+
+I created Java App that shows random facts about Java Programming Language when the button New Fact is pressed.
+
+The app source code consists of 2 sections:
+
+1st section includes: Java logic in a method that uses an ArrayList to store facts, and a random object that return a fact from this ArrayList in a random manner.
+
+2nd section includes: A Web Server wrapper in the main method that includes HTML webpage UI and the button "New Fact". It calls the getRandomFact() method to retrieve a fact every time the button New Fact is pressed. It also defines the fall back default port of the app "8080" incase of the absence of a custom port.
+
+
+Steps of creating the image and posting it on the cloud platform (render.com) :
+
+1- After writing the java code, I created the Dockerfile that is going to be used to create the image of the app.
+2- I build the image using: docker build -t java_cloud_app .
+3- I tagged the image as a preparation upload it on a docker hub repository using: docker tag java_cloud_app armoredcoloso/java_cloud_app
+4- I pushed the image to the docker hub repository using: docker push armoredcoloso/java_cloud_app
+5- I deployed the image on Render.com Cloud Platform using Webservice > Existing Image.
+6- The app became live on the cloud and accessible through the following link: https://java-cloud-app-latest.onrender.com
