@@ -1,1 +1,20 @@
-# use here COPY 1_13 .
+# Start from golang:1.16 base image
+FROM golang:1.16
+
+# Expose the port 8080
+EXPOSE 8080
+
+# Define the working directory
+WORKDIR /usr/src/app
+
+# Copy the app file to the container
+COPY 1_13 .
+
+# Set the Environment Variable
+ENV REQUEST_ORIGIN=http://localhost:5001
+
+# Build the Project
+RUN go build
+
+# Run the default command when you use docker run command
+CMD ["./server"]
